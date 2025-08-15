@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Iris Prediction</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='stylesheet.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>Iris Flower Prediction</h1>
+        <form method="POST">
+            <label>Sepal Length:</label>
+            <input type="number" step="0.01" name="sepal_length" required>
+
+            <label>Sepal Width:</label>
+            <input type="number" step="0.01" name="sepal_width" required>
+
+            <label>Petal Length:</label>
+            <input type="number" step="0.01" name="petal_length" required>
+
+            <label>Petal Width:</label>
+            <input type="number" step="0.01" name="petal_width" required>
+
+            <button type="submit">Predict</button>
+        </form>
+
+        {% if prediction is not none %}
+            <h2>Prediction: {{ prediction }}</h2>
+        {% endif %}
+    </div>
+</body>
+</html>
